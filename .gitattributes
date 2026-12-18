@@ -1,0 +1,8 @@
+* text=auto
+*.md text eol=lf
+*.slx binary
+*.mat binary
+*.fig binary
+*.docx binary
+*.xlsx binary
+*.pdf binary
