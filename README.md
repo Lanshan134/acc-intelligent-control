@@ -38,6 +38,18 @@ print(result.status, result.reason, result.rows[-1]["distance"])
 
 `simulate` 接收等间隔前车速度样本（m/s），默认间隔 0.1 s。可传入 `vehicle=car` 指定自车初始状态，仿真使用其副本。结果状态为 `completed`、`collision` 或 `controller_error`。调用 `result.to_csv(path)` 可导出状态序列，失败原因见 `result.reason`。
 
+## 可直接使用的数据集
+
+拉取仓库后，从各目录的 `manifest.csv` 读取场景信息，按清单所在目录解析 `trajectory` 相对路径。每条轨迹包含 `time`（s）和 `lead_velocity`（m/s）。重新生成的本地副本写入 `outputs/`。
+
+| 数据 | 场景或轨迹数 | 清单 |
+| --- | ---: | --- |
+| 自建固定矩阵 | 34 个场景 | [fixed](datasets/synthetic/fixed/manifest.csv) |
+| 自建随机开发集，种子 42 | 20 个场景 | [dev_42_20](datasets/synthetic/dev_42_20/manifest.csv) |
+| OpenACC，Casale 与 Vicolungo | 105 段轨迹 | [openacc](datasets/openacc/manifest.csv) |
+
+OpenACC 轨迹取自 Hang Zhou、Ke Ma、Shixiao Liang、Xiaopeng Li、Xiaobo Qu 发布的 [Ultra-AV v4（CC0）](https://doi.org/10.6084/m9.figshare.26339512.v4)。本项目按轨迹提取前车速度并将时间归零。[源文件与校验值](datasets/openacc/sources.csv)
+
 ## 自建数据集
 
 在仓库根目录执行 `python -m simulation.datasets --count 20 --seed 42`，生成固定矩阵和随机开发集。参数只影响开发集。输出目录分别为 `outputs/synthetic/fixed/` 和 `outputs/synthetic/dev_42_20/`，再次运行会更新对应的同名文件。
